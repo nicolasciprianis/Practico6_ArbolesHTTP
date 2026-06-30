@@ -47,17 +47,6 @@ public class Lista<E> implements Iterable<E> {
     }
 
     public int tamano() {
-        /**if (primero == null) {
-         return 0;
-         }
-         int contador = 0;
-         Nodo<E> actual = primero;
-         while(actual != null) {
-         contador++;
-         actual = actual.getSiguiente();
-         }
-
-         return contador;*/
 
         return tamano;
     }

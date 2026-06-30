@@ -15,12 +15,7 @@ import static java.net.HttpURLConnection.HTTP_BAD_REQUEST;
 import static java.net.HttpURLConnection.HTTP_NOT_FOUND;
 import static java.net.HttpURLConnection.HTTP_OK;
 
-/**
- * Atiende un cliente HTTP. Solo se aceptan solicitudes de la forma:
- *   GET /op?q={EXPRESION CODIFICADA} HTTP/1.1
- * Responde con una imagen JPEG que muestra el arbol aritmetico de la
- * expresion y el resultado de evaluarla (abajo a la derecha).
- */
+
 public class ProtocoloWeb implements Runnable {
     private final Socket clt;
     private final OutputStream salida;
@@ -44,7 +39,6 @@ public class ProtocoloWeb implements Runnable {
     @Override
     public void run() {
         logger.info("ProtocoloWeb run");
-        // Lee toda la entrada en un string y la analiza para poder dar la respuesta
         BufferedReader in = new BufferedReader(
                 new InputStreamReader(entrada, StandardCharsets.UTF_8));
         Lista<String> solicitud = new Lista<>();
@@ -106,7 +100,7 @@ public class ProtocoloWeb implements Runnable {
                 "Content-Type: " + mime + "; charset=UTF-8\r\n" +
                 "Content-Length: " + bytes + "\r\n" +
                 "Connection: close\r\n" +
-                "\r\n"; // Linea en blanco obligatoria
+                "\r\n";
     }
 
     private String crearError(String comandoGet) {
@@ -124,11 +118,6 @@ public class ProtocoloWeb implements Runnable {
         }
     }
 
-    /**
-     * Unico comando soportado: parsea la expresion, construye el arbol,
-     * lo evalua y responde con la imagen JPEG del arbol + resultado.
-     * Si la expresion no es valida responde con un error 400 en HTML.
-     */
     private void responderComandoTexto(String expresion) {
         logger.info("ProtocoloWeb responderComandoTexto - construyendo arbol e imagen");
         try {

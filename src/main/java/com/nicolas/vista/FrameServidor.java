@@ -27,16 +27,16 @@ public class FrameServidor extends JFrame implements PropertyChangeListener {
 
         btnIniciarServidor = new JButton("Iniciar Servidor");
         btnIniciarServidor.addActionListener(e -> btnIniciarServidorClicked());
-        btnIniciarServidor.setFont(btnIniciarServidor.getFont().deriveFont(24.0f));
+        btnIniciarServidor.setFont(btnIniciarServidor.getFont().deriveFont(14.0f));
         getContentPane().add(btnIniciarServidor, BorderLayout.WEST);
 
         btnPararServidor = new JButton("Parar Servidor");
         btnPararServidor.addActionListener(e -> btnPararServidorClicked());
-        btnPararServidor.setFont(btnPararServidor.getFont().deriveFont(24.0f));
+        btnPararServidor.setFont(btnPararServidor.getFont().deriveFont(14.0f));
         getContentPane().add(btnPararServidor, BorderLayout.EAST);
 
         lblStatusServidor = new JLabel(servidor.getInfo());
-        lblStatusServidor.setFont(lblStatusServidor.getFont().deriveFont(24.0f));
+        lblStatusServidor.setFont(lblStatusServidor.getFont().deriveFont(14.0f));
         getContentPane().add(lblStatusServidor, BorderLayout.SOUTH);
 
         pack();
